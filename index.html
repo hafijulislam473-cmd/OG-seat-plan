@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BSCS Exam Center Finder</title>
+</head>
+<body style="font-family: Arial; padding: 20px;">
+  <h2>BSCS Exam Center Finder</h2>
+  <p>রোল নম্বর দিয়ে পরীক্ষার কেন্দ্র খুঁজুন</p>
+
+  <input type="number" id="roll" placeholder="যেমন: 352073" style="padding:10px;width:250px;">
+  <button onclick="findCenter()" style="padding:10px;">তথ্য দেখুন</button>
+
+  <div id="result" style="margin-top:20px;"></div>
+
+<script>
+const centers = [
+  {start:347352,end:352362,name:'Khilgaon School and College',address:'711/C, Khilgaon, Dhaka'}
+];
+
+function findCenter(){
+  const roll = parseInt(document.getElementById('roll').value);
+  const result = document.getElementById('result');
+
+  const center = centers.find(c => roll >= c.start && roll <= c.end);
+
+  if(center){
+    result.innerHTML = `
+      <h3>পরীক্ষার তথ্য</h3>
+      <b>কেন্দ্র:</b> ${center.name}<br>
+      <b>ঠিকানা:</b> ${center.address}<br>
+      <b>সময়:</b> 16/05/2026 | 3PM-4PM
+    `;
+  } else {
+    result.innerHTML = 'রোল নম্বর পাওয়া যায়নি';
+  }
+}
+</script>
+</body>
+</html>
